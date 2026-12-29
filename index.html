@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#211d36">
+<meta name="description" content="Find a karaoke number across 10,372 song listings for the WOW! Fiesta Soprano 10 Digital, song updates and USB extras.">
+<title>Kylo Karaoke</title>
+<link rel="icon" href="record.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script defer src="songs.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21 3.7 12.4C-2 5 6.7 0 12 6.6 17.3 0 26 5 20.3 12.4Z"/></symbol>
+<symbol id="lens" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.4"/><path d="m16 16 5.4 5.4"/></symbol>
+<symbol id="shuffle" viewBox="0 0 24 24"><path d="M3 6h2c6 0 8 12 14 12h2m-3-3 3 3-3 3M3 18h2q2 0 4-3m6-6q2-3 4-3h2m-3-3 3 3-3 3"/></symbol>
+<symbol id="qr" viewBox="0 0 24 24"><path d="M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h2v3h-2zM21 14v3m-7 4h3m4 0h-1v-1"/></symbol>
+<symbol id="x" viewBox="0 0 24 24"><path d="m6 6 12 12 M6 18 18 6"/></symbol>
+<symbol id="sliders" viewBox="0 0 24 24"><path d="M3 7h4m5 0h9M3 17h9m5 0h4"/><circle cx="9.5" cy="7" r="2.5"/><circle cx="14.5" cy="17" r="2.5"/></symbol>
+<symbol id="sort" viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h5"/></symbol>
+<symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H4v13h1"/></symbol>
+</svg>
+<header>
+<div class="wrap mast">
+ <div class="art" aria-hidden="true">
+  <div class="stripes"></div><div class="disc"><i></i></div>
+  <svg class="spark" viewBox="0 0 270 158"><path d="M29 53 Q31 82 56 83 Q31 84 29 114 Q27 84 2 83 Q27 82 29 53" fill="#ffce61"/><path d="M63 18 Q65 34 78 35 Q65 36 63 52 Q61 36 48 35 Q61 34 63 18" fill="#fc7f70"/><path d="M229 84 Q230 106 248 107 Q230 108 229 130 Q228 108 210 107 Q228 106 229 84" fill="#fff8e9"/></svg>
+ </div>
+ <div class="top">
+  <span class="machine"><svg viewBox="0 0 32 24" aria-hidden="true"><path d="M2 10v4m5-9v14m5-17v20m5-16v12m5-10v8m5-6v4"/></svg>Soprano 10 Digital</span>
+  <div class="actions">
+    <button id="share" aria-label="Share songbook"><svg><use href="#qr"/></svg><span>Share</span></button>
+    <button id="saved" aria-pressed="false"><svg><use href="#heart"/></svg>My list <b id="savedCount">0</b></button>
+  </div>
+ </div>
+ <h1>Kylo <em>Karaoke</em></h1>
+ <p class="intro">10,372 listings <span>•</span> 13 song packs <span class="usbtext">•</span><span class="usbtext" style="margin:0;color:inherit"> 112 USB extras</span></p>
+</div>
+</header>
+<main class="wrap">
+ <div class="searchBox">
+  <div class="search">
+   <svg><use href="#lens"/></svg>
+   <input id="search" type="search" placeholder="Search title, artist or song number" autocomplete="off" aria-label="Search title, artist or song number" spellcheck="false">
+   <button id="clear" aria-label="Clear search" hidden><svg><use href="#x"/></svg></button><kbd>/</kbd>
+   <button id="filters" aria-controls="panel" aria-expanded="false" aria-label="Filters"><svg><use href="#sliders"/></svg><span>Filters</span><b id="filterCount" hidden></b></button>
+  </div>
+ </div>
+ <div id="panel" hidden>
+  <label>Volume<select id="vol"><option value="">All volumes</option></select></label>
+  <label>Category<select id="category"><option value="">All categories</option></select></label>
+  <label>Genre<select id="genre"><option value="">All genres</option></select></label>
+  <button id="reset">Reset filters</button>
+ </div>
+ <div class="tabs">
+  <nav aria-label="Song source">
+   <button data-src="all" aria-pressed="true">All songs</button>
+   <button data-src="built">Built-in</button>
+   <button data-src="packs">Song packs</button>
+   <button data-src="usb">USB</button>
+  </nav>
+  <button class="mix"><svg><use href="#shuffle"/></svg>Surprise me</button>
+ </div>
+ <div class="meta">
+  <div><b id="total" role="status"></b><button id="remove" hidden>Clear all</button></div>
+  <div class="order"><button class="mix short" aria-label="Surprise me"><svg><use href="#shuffle"/></svg></button>
+  <svg><use href="#sort"/></svg><select id="sortBy" aria-label="Sort songs"><option value="title">Title A–Z</option><option value="artist">Artist A–Z</option><option value="number">Song number</option><option value="recent">Latest packs</option></select></div>
+ </div>
+ <noscript>Enable JavaScript to search this songbook.</noscript>
+ <section class="list" aria-label="Song listings">
+  <div class="row columns"><span>Song no.</span><span>Title</span><span>Artist</span><span>Source</span><span></span></div>
+  <div id="results"></div>
+  <div id="empty" hidden><h2></h2><p></p><button class="solid">Browse all songs</button></div>
+ </section>
+ <div id="paging"><button id="prev">← Previous</button><span id="page"></span><button id="next">Next →</button></div>
+ <footer>Kylo Karaoke <span>•</span> WOW! Fiesta WF270HD <button id="about">About this list</button></footer>
+</main>
+<dialog id="modal" aria-labelledby="dialogTitle">
+ <button class="close" aria-label="Close"><svg><use href="#x"/></svg></button><div id="content"></div>
+</dialog>
+<div id="toast" role="status"></div>
+</body>
+</html>

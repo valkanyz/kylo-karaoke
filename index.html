@@ -7,8 +7,8 @@
 <meta name="description" content="Find a karaoke number across 10,372 song listings for the WOW! Fiesta Soprano 10 Digital, song updates and USB extras.">
 <title>Kylo Karaoke</title>
 <link rel="icon" href="record.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css">
-<script defer src="songs.js"></script><script defer src="app.js"></script>
+<link rel="stylesheet" href="style.css?v=2">
+<script defer src="songs.js"></script><script defer src="app.js?v=2"></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
@@ -48,9 +48,9 @@
   </div>
  </div>
  <div id="panel" hidden>
-  <label>Volume<select id="vol"><option value="">All volumes</option></select></label>
-  <label>Category<select id="category"><option value="">All categories</option></select></label>
-  <label>Genre<select id="genre"><option value="">All genres</option></select></label>
+  <label>Search in<select id="field"><option value="">All fields</option><option value="title">Title only</option><option value="artist">Artist only</option><option value="number">Song number only</option></select></label>
+  <label id="catLabel">Category<select id="category"><option value="">All categories</option></select></label>
+  <label id="genreLabel">Genre<select id="genre"><option value="">All genres</option></select></label>
   <button id="reset">Reset filters</button>
  </div>
  <div class="tabs">
@@ -58,10 +58,16 @@
    <button data-src="all" aria-pressed="true">All songs</button>
    <button data-src="built">Built-in</button>
    <button data-src="packs">Song packs</button>
-   <button data-src="usb">USB</button>
+   <button data-src="usb">Custom songs</button>
   </nav>
   <button class="mix"><svg><use href="#shuffle"/></svg>Surprise me</button>
  </div>
+ <div id="packTools" hidden>
+   <label for="vol">Song pack</label>
+   <select id="vol"><option value="">All 13 volumes</option></select>
+   <span id="packInfo"></span>
+ </div>
+ <div id="usbTools" hidden>112 custom songs <span>·</span> Connect the song USB to play them.</div>
  <div class="meta">
   <div><b id="total" role="status"></b><button id="remove" hidden>Clear all</button></div>
   <div class="order"><button class="mix short" aria-label="Surprise me"><svg><use href="#shuffle"/></svg></button>

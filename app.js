@@ -56,8 +56,14 @@ function card(r){
 function render(reset=true){
   if(reset)page=0;
   const raw=search.value.trim(),query=norm(raw),tokens=query.split(' ').filter(Boolean);
-  const vol=$('#vol').value,cat=$('#category').value,genre=$('#genre').value;
-  const filterCount=[vol,cat,genre].filter(Boolean).length;
+  const vol=$('#vol').value,cat=$('#category').value,genre=$('#genre').value,field=$('#field').value;
+  $('#packTools').hidden=source!=='packs';
+  $('#packInfo').textContent=vol?'20 songs':'260 songs';
+  $('#usbTools').hidden=source!=='usb';
+  $('#catLabel').hidden=$('#genreLabel').hidden=source==='usb';
+  search.placeholder=({title:'Search song titles',artist:'Search artists',number:'Search song numbers'})[field]||'Search title, artist or song number';
+  search.inputMode=field==='number'?'numeric':'search';
+  const filterCount=[field,cat,genre].filter(Boolean).length;
   $('#filters').classList.toggle('active',!!filterCount);$('#filterCount').hidden=!filterCount;$('#filterCount').textContent=filterCount;
   $('#clear').hidden=!raw;$('kbd').hidden=!!raw;
   $('#saved').setAttribute('aria-pressed',mine);$('#savedCount').textContent=saved.size;
@@ -68,6 +74,12 @@ function render(reset=true){
     if(mine&&!saved.has(r.key))return false;
     if((source==='usb'&&r.v!==-1)||(source==='built'&&r.v!==0)||(source==='packs'&&r.v<1))return false;
     if((vol&&r.v!==+vol)||(cat&&cat!==r.c)||(genre&&!r.g.split('/').includes(genre)))return false;
+    if(field && raw){
+      if(field==='number')return r.n.includes(raw);
+      const value=r[field];
+      if(!tokens.length)return (field==='title'?r.t:r.a).includes(raw);
+      return tokens.every(q=>value.includes(q)||value.replaceAll(' ','').includes(q));
+    }
     return !raw||(tokens.length?tokens.every(q=>r.words.includes(q)||r.short.includes(q)):(r.t+' '+r.a).includes(raw));
   });
   if(query&&ord==='title'){
@@ -128,12 +140,12 @@ $('#results').onclick=e=>{
 };
 $('#saved').onclick=()=>{const want=!mine;reset();mine=want;refresh()};
 $('#filters').onclick=()=>{filters(panel.hidden);if(!panel.hidden)topOfList()};
-$('#reset').onclick=()=>{resetFilters();source='all';refresh()};
+$('#reset').onclick=()=>{for(const el of $$('#panel select'))el.value='';refresh()};
 $('#remove').onclick=$('#empty button').onclick=reset;
 $('#clear').onclick=()=>{search.value='';refresh();search.focus()};
 search.oninput=refresh;
 for(const s of $$('select'))s.onchange=()=>{if(s.id==='vol'&&s.value)source='packs';refresh()};
-for(const b of $$('[data-src]'))b.onclick=()=>{source=b.dataset.src;$('#vol').value='';if(source==='usb')resetFilters();refresh()};
+for(const b of $$('[data-src]'))b.onclick=()=>{source=b.dataset.src;$('#vol').value='';if(source==='usb'){$('#category').value='';$('#genre').value=''}refresh()};
 for(const b of $$('.mix'))b.onclick=()=>pick();
 $('#prev').onclick=()=>{page--;render(false);topOfList()};
 $('#next').onclick=()=>{page++;render(false);topOfList()};
@@ -144,7 +156,7 @@ $('#share').onclick=()=>{
   show('<h2 id="dialogTitle">Share Kylo Karaoke</h2><img src="qr.svg" alt="Scan to open Kylo Karaoke"><p>Scan the code to open the songbook on your phone.</p><button class="solid" id="copyLink">'+icon('copy')+'Copy link</button>');
   $('#copyLink').onclick=e=>copy(e.currentTarget,link);
 };
-$('#about').onclick=()=>show('<h2 id="dialogTitle">About Kylo Karaoke</h2><p>Search by artist, title, or number. Tap a song to see the number to enter on the remote.</p><p>10,000 built-in listings, 260 songs from 13 updates, and 112 USB extras. Pack songs require that volume to be installed. USB extras need the drive connected.</p><p>The official catalog uses 49 numbers more than once. Those entries are marked “Shared no.”</p><p>My list is saved only in this browser.</p>');
+$('#about').onclick=()=>show('<h2 id="dialogTitle">About Kylo Karaoke</h2><p>Search by artist, title, or number. Choose Custom songs for USB extras, or Song packs to pick a volume. Tap a song to see its number.</p><p>10,000 built-in listings, 260 songs from 13 updates, and 112 USB extras. Pack songs require that volume to be installed. USB extras need the drive connected.</p><p>The official catalog uses 49 numbers more than once. Those entries are marked “Shared no.”</p><p>My list is saved only in this browser.</p>');
 document.addEventListener('keydown',e=>{
   if(modal.open||e.ctrlKey||e.metaKey||e.altKey)return;
   if(e.key==='/'&&e.target!==search){e.preventDefault();search.focus()}
